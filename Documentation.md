@@ -44,3 +44,17 @@ Rotated image with radius marked:
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/Radius.png" width="720">
 
+# Hardware and Software
+Hardware used:
+* Cardboard box
+* Black paint
+* 12” ruler
+* Nikon D3400 DSLR
+* LED lamp
+* Tripod 
+
+Pictures of the actuator were taken with a Nikon D3400 camera on a tripod (75cm from the ground to the center of the lens) that was placed approximately 53cm from the center plane of the actuator. On that center plane an image was taken using the ruler to provide a scaling factor for determining the width of the inflated actuators. Further, the center plane of the actuator was approximately 15cm from the background. 
+
+To capture images tailored for processing, the inner surfaces of the cardboard box were painted black to contrast the lightly colored actuators. Moreover, to further advance the quality of the image, the cameras built in flash and an external LED lamp was used. 
+
+All image processing tasks were performed using MATLAB’s Image Processing Toolbox. The specific functionalities used from the toolbox include image preprocessing, object identification, and object property analysis.
