@@ -50,7 +50,7 @@ The first task was to convert the image to grayscale. Our image was very close t
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/GrayImage.png" width="720">
 
-After that, we had to turn the image into a binary image. We used a simple threshold value to decide which pixels should be ‘on’ and which should be ‘off’. This worked well across images because we had standard lighting. 
+After that, we had to turn the image into a binary image. We used a simple threshold value to decide which pixels should be ‘on’ and which should be ‘off’. We predicted that this would be uniform across all images, since standard lighting was used, but it did have to be tweaked slightly between images. One action item to make our code more robust would be to implement some sort of adaptive thresholding. 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/BinaryImage.png" width="720">
 
