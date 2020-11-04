@@ -77,7 +77,7 @@ We then used MATLAB’s plotting functions to generate plots showing the binary 
 
 We tested this code on 4 different images at different inflations. The processed images can be found in the [Figures](https://github.com/hkolano/rob514_cameraproject/tree/master/Figures) folder. 
 
-The resulting software and results of this project will be useful in the soft actuator research project. It successfully identifies the radius of curvature of the actuators as required by the project.
+The software and results of this project will be useful in the soft actuator research project. It successfully identifies the radius of curvature of the actuators as required by the project.
 
 # Hardware and Software
 Hardware used:
