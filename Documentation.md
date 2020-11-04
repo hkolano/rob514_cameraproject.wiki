@@ -1,6 +1,8 @@
 # Team Information
 Group members: Hannah Kolano, Aiden Shaevitz, and Natasha Troxler
+
 Project title: Object ID
+
 Team name (on Canvas): Soft sphere
 
 # Description
