@@ -11,18 +11,17 @@ The goal of this project is to successfully determine the radius of curvature of
 
 To complete this project, images of a soft actuator will be taken while it is in an inflated state. These images will then be run through an edge detection process in MATLAB to find the largest point diameter of the inflated actuator. This diameter will then be divided by two to provide the final radius of curvature.
 
-See below for a breakdown of the overall project in terms of points.
+See below for an initial breakdown of the overall project.
 
-| Points | Functionality |
-| ------ | ------------- |
-| 5 | Set up team Github and learn how to use it |
-| 5 | Take picture of the actuator with a ruler in-image |
-| 5 | Successfully import image into MatLab |
-| 10 | Identify scale of image using the ruler |
-| 25 | Implement Edge Detection software on image |
-| 30 | Use output edges to find radius of the actuator |
-| 20 | Check code against several images for robustness |
-
+| Points | Initial Goal | Accomplished Task |
+| ------ | ------------- | ------- |
+| 5 | Set up team Github and learn how to use it | Project Github set up. Team used Github Desktop. All members successfully made their own branch, made pull requests, and merged and pulled from the master branch. |
+| 5 | Take picture of the actuator with a ruler in-image | Pictures taken. Separate images were taken with the ruler for scaling and the actuators. |
+| 5 | Successfully import image into MatLab | Image imported with imread(). Folders set up for image storage within the github framework. |
+| 10 | Identify scale of image using the ruler | Centimeters : pixels ratio: = 15 / (3630-868) | 
+| 25 | Implement Edge Detection software on image | Successfully processed image into labelled binary image. |
+| 30 | Use output edges to find radius of the actuator | Used the properties of the labelled object to rotate so the major axis aligned with the vertical axis, and found the width of the minor axis. |
+| 20 | Check code against several images for robustness | Four images were used to check the robustness of the code. Accurate radii were found. It was noted that the threshold value needed to be altered for some of the images to improve accuracy.|
 
 
 # Results
@@ -66,7 +65,17 @@ Matlab also has a way to find the properties of said objects. One of these prope
 
 We did not have many issues with this; however, there is also a ‘circularity’ property, so if ‘largest object’ didn’t work to isolate the actuator, we likely could have used that property to find the actuator. 
 
+Using the regionprops() function we extracted the orientation and the indices of the extrema values (uppermost or lowermost point of the furthest left and right pixels). 
+
+Using the indices of the extrema values we were able to calculate the distance between the two pixels and convert those values into cm using the ratio we calculated from the ruler. The ratio was calculated by visual inspection of the ruler and the distance between tick marks in numbers of pixels. To get the radius we divided by two.
+
+Since some of the samples are slightly rotated, we used the orientation from the object properties to rotate the image with the imrotate() function. We repeated this process with the new image to get another radius value.
+
+We then used MATLAB’s plotting functions to generate plots showing the binary images, both rotated and unrotated, with a line across each connecting the extrema values. These lines are good indicators of whether the extrema values were influenced by noise during the thresholding process.
+
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/Radius.png" width="720">
+
+We tested this code on 4 different images at different inflations. The processed images can be found in the [Figures](https://github.com/hkolano/rob514_cameraproject/tree/master/Figures) folder. 
 
 # Hardware and Software
 Hardware used:
