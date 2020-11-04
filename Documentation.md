@@ -1,5 +1,10 @@
 # Description
 
+The goal of this project is to successfully determine the radius of curvature of a fully inflated soft actuator. As a background on the importance of this project the radius of curvature of these soft actuators will be implemented in research on the material properties of silicon when varying the cure kinetics. It is expected that the actuators with lower cure percentages between each layer will be able to withstand a larger ultimate extension in terms of the radius. The radius of curvature at rupture largely connects to the ultimate tensile strength of the actuator.
+To complete this project, images of a soft actuator will be taken while it is in an inflated state. These images will then be run through an edge detection process in MATLAB to find the largest point diameter of the inflated actuator. This diameter will then be divided by two to provide the final radius of curvature.
+See below for a breakdown of the overall project in terms of points.
+
+
 Find the radius of curvature of a soft actuator using Matlab's computer vision. 
 
 Initial goals with point values: 
