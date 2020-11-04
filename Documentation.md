@@ -1,3 +1,8 @@
+# Team Information
+Group members: Hannah Kolano, Aiden Shaevitz, and Natasha Troxler
+Project title: Object ID
+Team name (on Canvas): Soft sphere
+
 # Description
 
 The goal of this project is to successfully determine the radius of curvature of a fully inflated soft actuator. As a background on the importance of this project the radius of curvature of these soft actuators will be implemented in research on the material properties of silicon when varying the cure kinetics. It is expected that the actuators with lower cure percentages between each layer will be able to withstand a larger ultimate extension in terms of the radius. The radius of curvature at rupture largely connects to the ultimate tensile strength of the actuator.
