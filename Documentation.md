@@ -27,27 +27,44 @@ See below for a breakdown of the overall project in terms of points.
 
 # Results
 
-Original image: 
+First, the team developed a plan based on the capabilities of the Matlab toolbox. The general steps are as follows:
+1. Isolate the actuator from the background. 
+2. Find the radius of the minor axis in pixels. 
+3. Finally, map the pixels to actual units of measurement. 
+
+Initially, we thought we would be using edge detection functions to find the sides of the actuator. However, the team found Matlab code that could parse useful data from a binary ‘object’ in an image. Therefore, we moved away from edge detection and used Matlab tools to convert the image to binary instead. 
+
+The team tried parsing an image on an uncontrolled background first, and soon found that it was rather difficult to isolate the actuator from the background. To make our lives easier, Natasha painted the inside of a box black and used an LED lamp to cover it with even lighting. This setup meant our pictures were uniformly distanced and had a simple, high contrast background that could be easily distinguished from the actuator. 
+
+Because of this consistent setup, we could also use a stable pixels:centimeters ratio. To find this value, we placed a ruler at the same distance from the camera as the actuators and measured the pixels between hash marks. 
+
+Here's the image of the ruler that was used for scaling: 
+
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Pictures/ScalingRuler.JPG" width="720">
+
+Here's the raw image of the actuator. 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Pictures/DSC_0276.JPG" width="720">
 
-Image after grayscale:
+The first task was to convert the image to grayscale. Our image was very close to begin with, but this shrinks the necessary storage space to a third. 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/GrayImage.png" width="720">
 
-Image after binarization: 
+After that, we had to turn the image into a binary image. We used a simple threshold value to decide which pixels should be ‘on’ and which should be ‘off’. This worked well across images because we had standard lighting. 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/BinaryImage.png" width="720">
 
-Image after filling in binary:
+The next step was suggested by the Matlab documentation. The toolbox provides a function to fill in areas that are surrounded by ‘on’ pixels. 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/BinaryFilled.png" width="720">
 
-Isolated actuator:
+The Matlab toolbox provides a function called “bwlabel”. It takes the matrix of 0s and 1s and changes the 1’s into other integers based on continuous sections of 1’s. The result is a matrix of the same size, with distinct ‘objects’ labelled by unique integers. For example, in an ideal case, the  pixels from the tube would all be labeled ‘1’ and the pixels with the actuator would all be labeled ‘2’. However, our images are not so idealistic, and this method output hundreds of objects.  
+
+Matlab also has a way to find the properties of said objects. One of these properties was ‘Area’, which finds the number of pixels that comprises each object. Since our images were so uniform, we simply parsed for the largest object in the image and isolated that. Here’s what Matlab outputs as the largest object in the image: 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/IsolatedActuator.png" width="360">
 
-Rotated image with radius marked:
+We did not have many issues with this; however, there is also a ‘circularity’ property, so if ‘largest object’ didn’t work to isolate the actuator, we likely could have used that property to find the actuator. 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/Radius.png" width="720">
 
