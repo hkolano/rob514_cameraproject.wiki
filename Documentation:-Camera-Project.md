@@ -23,7 +23,7 @@ https://www.mathworks.com/help/vision/ug/structure-from-motion-from-two-views.ht
 
 TODO: Natasha, talk about how the camera calibration went
 
-* Saved camera params and error estimation to external files so we only had to run the calibration "once"
+The camera parameters and error estimation structures were then saved to external files. Therefore, we only had to run the calibration code once. 
 
 ### Take 2 pictures at known locations
 
