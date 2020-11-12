@@ -31,5 +31,6 @@ TODO: Natasha, did you measure the locations?
 
 ### Identify recognizable features in both images
 
-* First pass, without any help, check out the features it chose... not good. 
+The example given in the documentation uses a function called "detectMinEigenFeatures" to find corners in the image. 
+
 
