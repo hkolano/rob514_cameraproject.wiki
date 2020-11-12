@@ -31,6 +31,14 @@ TODO: Natasha, did you measure the locations?
 
 ### Identify recognizable features in both images
 
-The example given in the documentation uses a function called "detectMinEigenFeatures" to find corners in the image. 
+The example given in the documentation uses a function called "detectMinEigenFeatures" to find corners in the image. The first time we ran the pictures, the features came out as the following. For this first pass, we used no filtering and a 0.2 Minimum Quality for the corners. 
+
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Figures/DetectMinEigenFeatures/min2.png" width="720">
+
+To see what features it was actually picking up, we zoomed in a bit:
+
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Figures/DetectMinEigenFeatures/min2zoomed.png" width = "720">
+
+The best corners the algorithm detected was the glue between the silicone and the caps! Not a great starting point for identifying similar features between pictures. Stepping back and looking at the pictures, the team decided that it would be difficult for any algorithm to extract features, so we decided to create our own marks on the actuators. 
 
 
