@@ -94,9 +94,25 @@ Matlab then has a way of finding the "epipolar inliers". This is the set of tran
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/reconstructCamera/epipolarInliers.jpg" width = "720">
 
+## Transform to display a point cloud
+
 The Matlab code then calculates the translation matrices, and uses the camera positions to triangulate a point cloud. The figure below shows the point cloud as well as the calculated positions of the two cameras. 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/reconstructCamera/pointCloudnoGlobe.jpg" width = "720">
+
+## Fit a sphere of appropriate size to the point cloud
+
+Matlab has a function called pcfitsphere() that inputs a point cloud and generates a sphere to fit the point cloud. 
+
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/reconstructCamera/pointCloudwithGlobe.jpg" width="720">
+
+We used the radius information from the previous assignment to approximate the scale of the point cloud to map to real measurements. Below is the same point cloud, but scaled up to the real world. Dimensions are in centimeters. 
+
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/reconstructCamera/pointCloudwithGlobe_scaled.jpg" width="720">
+
+That marked the end of the outlined goals. However, the sphere felt inaccurate to the actual shape of the actuator, so we attempted to find a better fitting mechanism. 
+
+# Attempts to fit an Ellipsoid
 
 # Hardware and Software:
 Hardware used:
