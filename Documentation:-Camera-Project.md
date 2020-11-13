@@ -54,14 +54,13 @@ Calibration:
 
 The main issues that were faced with calibration was ensuring that the camera was in focus enough when the image was taken and that the angle relative to the camera plane was not too large. Pictures for calibration were taken three times due to these issues.
 
-## Take 2 pictures at known locations
+### Take 2 pictures at known locations
 
-### Attempt One - Cameras taking pictures in orthogonal planes
-The initial camera setup was such that the cameras were taking pictures in orthogonal planes. One camera was in “front” of the scene 53 cm from the front midplane of the inflated actuator and the other was to the “right” of the scene 53 from the side midplane of the actuator. This setup was suboptimal, but it did make it clear that we needed to draw a pattern on the surface of the actuator to detect features in the image. Without a pattern on the actuator, all the features found were on the caps or in the background of the image rather than on the surface of the actuators. Adding a checkerboard pattern to the surface of the actuators solved this issue. From there,  when detecting features on the actuator and searching for matching features between the images from the two cameras there were no matching features found.  This resulted in the figure below as well as a change in the camera placement. 
-
-<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/NoMatchingPoints.PNG" width="720">
+Check. Twice. 
 
 ## Identify recognizable features in both images
+
+### Attempt One: Raw actuator at 90 degrees
 
 The example given in the documentation uses a function called "detectMinEigenFeatures" to find corners in the image. The first time we ran the pictures, the features came out as the following. For this first pass, we used no filtering and a 0.2 Minimum Quality for the corners. 
 
@@ -71,9 +70,21 @@ To see what features it was actually picking up, we zoomed in a bit:
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Figures/DetectMinEigenFeatures/min2zoomed.png" width = "720">
 
-The best corners the algorithm detected was the glue between the silicone and the caps! Not a great starting point for identifying similar features between pictures. Stepping back and looking at the pictures, the team decided that it would be difficult for any algorithm to extract features, so we decided to create our own marks on the actuators. 
+The best corners the algorithm detected was the glue between the silicone and the caps! Not a great starting point for identifying similar features between pictures. 
 
-We went with a checkerboard pattern on the actuator. With this setup, we got much better results. The feature detector recognized many more points, and was able to do so across the two pictures. Below are the two images overlayed in red and blue, with the lines representing the translation of points from one image to the next. 
+The initial camera setup was such that the cameras were taking pictures in orthogonal planes. One camera was in “front” of the scene 53 cm from the front midplane of the inflated actuator and the other was to the “right” of the scene 53 from the side midplane of the actuator. This setup was suboptimal, but it did make it clear that we needed to draw a pattern on the surface of the actuator to detect features in the image. Without a pattern on the actuator, all the features found were on the caps or in the background of the image rather than on the surface of the actuators.
+
+### Attempt Two: Checkerboard actuator at 90 degrees
+
+Adding a checkerboard pattern to the surface of the actuators solved this issue. There were now a nontrivial number of features, which was an improvement. However, when searching for matching features between the images from the two cameras, there were no matching features found.  This resulted in the figure below.
+
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/NoMatchingPoints.PNG" width="720">
+
+The team (eventually) realized we needed to decrease the angle between the two cameras in order to get a sufficient number of matching features. 
+
+### Attempt Three: Checkerboard actuator at a small degree difference
+
+We got much better results with this setup. The feature detector recognized many more points, and was able to do so across the two pictures. Below are the two images overlayed in red and blue, with the lines representing the translation of points from one image to the next. 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/reconstructCamera/trackedFeatures.jpg" width = "720">
 
