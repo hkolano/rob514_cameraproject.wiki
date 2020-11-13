@@ -6,6 +6,10 @@ Project title: Camera
 Team name (on Canvas): Soft sphere
 
 # Overview
+The goal of this project is to make a 3D point cloud of an inflated soft actuator by using two pictures from DSLR cameras. The point cloud will then have a sphere fit to it. It is important to note that the actuator used to test this code is more of an ellipsoid than a sphere; however, the new versions of the actuators being used for research do have a much more spherical profile when inflated. The new actuators were not used for this project because they are still being fabricated. Moving past the legitimacy of fitting a sphere to this shape, this project involved camera calibration, image processing, creating a 3D point cloud, and fitting a 3D shape to the point cloud. To work towards a better fit for this specific actuator we also attempted to filter the point cloud data and reconstruct a more accurate mesh of the actuator.
+The software used for this project was the MATLAB Computer Vision Toolbox.
+
+See below for an initial breakdown of the overall project.
 
 What we’re going to turn in to demonstrate accomplishment of task (with point values):
 |Points | Functionality |
@@ -22,9 +26,6 @@ https://www.mathworks.com/help/vision/ug/structure-from-motion-from-two-views.ht
 # Running Notes
 
 ### Camera Calibration
-
-TODO: Natasha, talk about how the camera calibration went
-
 The camera calibration process was initially performed for two different cameras. The procedure that was used for calibration is described in the MathWorks documentation for the [Single Camera Calibrator App](https://www.mathworks.com/help/vision/ug/single-camera-calibrator-app.html).
 
 The camera calibration process was initially performed for two different cameras, but only one was used in the end. The procedure that was used for calibration is described in the MathWorks documentation for the Single Camera Calibrator App. The steps are summarized here with a few key points highlighted.
@@ -43,9 +44,9 @@ Camera set-up and taking pictures:
 5. Another important note to take good pictures for calibration is to make sure the checkerboard is placed at an angle of less than 45 degrees away from the camera plane. More than 45 degrees will result in high reprojection errors.
 
 Calibration:
-1. Open Matlab and run the command cameraCalibrator. This starts the camera calibrator app.
+1. Open MATLAB and run the command cameraCalibrator. This starts the camera calibrator app.
 2. Click on add images and upload all the images of the checkerboard that you took. The calibrator will then scan each image and try to detect a checkerboard. If part of the checkerboard is out of the frame, the image is blurry, the checkerboard is away from the camera plane is too large, or the image is a duplicate then the image will be rejected. Rejected images will be presented in the detection results for review.
-3. From here you can see the detected points and the checkerboard origin. Click calibrate to begin the process. Calibration will show you the reprojection error as well as provide the camera’s properties. Barring no extreme reprojection errors  from here the camera parameters can be saved to a Matlab script for later use. 
+3. From here you can see the detected points and the checkerboard origin. Click calibrate to begin the process. Calibration will show you the reprojection error as well as provide the camera’s properties. Barring no extreme reprojection errors  from here the camera parameters can be saved to a MATLAB script for later use. 
 4. The camera parameters and error estimation structures were then saved to external files. Therefore, we only had to run the calibration code once. 
 
 The main issues that were faced with calibration was ensuring that the camera was in focus enough when the image was taken and that the angle relative to the camera plane was not too large. Pictures for calibration were taken three times due to these issues.
