@@ -24,9 +24,9 @@ What we’re going to turn in to demonstrate accomplishment of task (with point 
 We basically followed the steps in the documentation here: 
 https://www.mathworks.com/help/vision/ug/structure-from-motion-from-two-views.html
 
-# Results
+# Process
 
-### Camera Calibration
+## Camera Calibration
 The camera calibration process was initially performed for two different cameras. The procedure that was used for calibration is described in the MathWorks documentation for the [Single Camera Calibrator App](https://www.mathworks.com/help/vision/ug/single-camera-calibrator-app.html).
 
 The camera calibration process was initially performed for two different cameras, but only one was used in the end. The procedure that was used for calibration is described in the MathWorks documentation for the Single Camera Calibrator App. The steps are summarized here with a few key points highlighted.
@@ -54,12 +54,14 @@ Calibration:
 
 The main issues that were faced with calibration was ensuring that the camera was in focus enough when the image was taken and that the angle relative to the camera plane was not too large. Pictures for calibration were taken three times due to these issues.
 
+## Take 2 pictures at known locations
+
 ### Attempt One - Cameras taking pictures in orthogonal planes
 The initial camera setup was such that the cameras were taking pictures in orthogonal planes. One camera was in “front” of the scene 53 cm from the front midplane of the inflated actuator and the other was to the “right” of the scene 53 from the side midplane of the actuator. This setup was suboptimal, but it did make it clear that we needed to draw a pattern on the surface of the actuator to detect features in the image. Without a pattern on the actuator, all the features found were on the caps or in the background of the image rather than on the surface of the actuators. Adding a checkerboard pattern to the surface of the actuators solved this issue. From there,  when detecting features on the actuator and searching for matching features between the images from the two cameras there were no matching features found.  This resulted in the figure below as well as a change in the camera placement. 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/NoMatchingPoints.PNG" width="720">
 
-### Identify recognizable features in both images
+## Identify recognizable features in both images
 
 The example given in the documentation uses a function called "detectMinEigenFeatures" to find corners in the image. The first time we ran the pictures, the features came out as the following. For this first pass, we used no filtering and a 0.2 Minimum Quality for the corners. 
 
@@ -70,6 +72,14 @@ To see what features it was actually picking up, we zoomed in a bit:
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Figures/DetectMinEigenFeatures/min2zoomed.png" width = "720">
 
 The best corners the algorithm detected was the glue between the silicone and the caps! Not a great starting point for identifying similar features between pictures. Stepping back and looking at the pictures, the team decided that it would be difficult for any algorithm to extract features, so we decided to create our own marks on the actuators. 
+
+We went with a checkerboard pattern on the actuator. With this setup, we got much better results. The feature detector recognized many more points, and was able to do so across the two pictures. Below are the two images overlayed in red and blue, with the lines representing the translation of points from one image to the next. 
+
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/reconstructCamera/trackedFeatures.jpg" width = "720">
+
+Matlab then has a way of finding the "epipolar inliers". This is the set of translations it will use to calculate the translation matrix between the two cameras. Here is the same image, with only the epipolar inliers displayed. 
+
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/reconstructCamera/epipolarInliers.jpg" width = "720">
 
 # Hardware and Software:
 Hardware used:
