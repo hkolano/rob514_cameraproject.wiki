@@ -56,7 +56,7 @@ The main issues that were faced with calibration was ensuring that the camera wa
 ### Attempt One - Cameras taking pictures in orthogonal planes
 The initial camera setup was such that the cameras were taking pictures in orthogonal planes. One camera was in “front” of the scene 53 cm from the front midplane of the inflated actuator and the other was to the “right” of the scene 53 from the side midplane of the actuator. This setup was suboptimal, but it did make it clear that we needed to draw a pattern on the surface of the actuator to detect features in the image. Without a pattern on the actuator, all the features found were on the caps or in the background of the image rather than on the surface of the actuators. Adding a checkerboard pattern to the surface of the actuators solved this issue. From there,  when detecting features on the actuator and searching for matching features between the images from the two cameras there were no matching features found.  This resulted in the figure below as well as a change in the camera placement. 
 
-<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/NoMatchingPoints/min2.png" width="720">
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/NoMatchingPoints.PNG" width="720">
 
 ### Identify recognizable features in both images
 
