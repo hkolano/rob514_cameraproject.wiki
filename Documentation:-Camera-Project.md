@@ -1,9 +1,11 @@
+# Team Information
+Group members: Hannah Kolano, Aiden Shaevitz, and Natasha Troxler
+
+Project title: Camera
+
+Team name (on Canvas): Soft sphere
+
 # Overview
-Group members: Hannah Kolano, Aiden Shaevitz, Natasha Troxler
-
-Software to be used: Matlab Computer Vision Toolbox
-
-Task to be accomplished: By taking two 2D images of a soft actuator, reconstruct a 3D sphere using the point clouds.
 
 What we’re going to turn in to demonstrate accomplishment of task (with point values):
 |Points | Functionality |
