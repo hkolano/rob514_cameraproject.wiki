@@ -68,4 +68,18 @@ To see what features it was actually picking up, we zoomed in a bit:
 
 The best corners the algorithm detected was the glue between the silicone and the caps! Not a great starting point for identifying similar features between pictures. Stepping back and looking at the pictures, the team decided that it would be difficult for any algorithm to extract features, so we decided to create our own marks on the actuators. 
 
+# Hardware and Software:
+Hardware used:
+* Cardboard box
+* Black paint
+* Nikon D3400 DSLR and Canon Rebel T3i
+* LED Lamp
+* Tripods
+* Checkerboard (10 mm by 10 mm squares)
+
+The cameras were calibrated using the cameraCalibrator app in MATLAB’s Computer Vision Toolbox and the checkerboard. This was done in the scene that the actuator pictures were going to be taken in to get the most accurate images and to maintain a non-cluttered background. The checkerboard was placed in several locations within the image frame while maintaining an approximate distance from the camera of 53 cm and rotations away from the camera plane of less than 45 degrees.
+
+To take pictures that were optimal for image processing, as with the Object ID project, the inner surfaces of the cardboard box were painted black to contrast the lightly colored actuators and the cameras built in flash as well as an external LED lamp were used. One addition that helped achieve better results for this project was drawing a checkerboard pattern on the actuator itself to help with the feature detection algorithms.
+
+All image processing and 3D reconstruction tasks were performed using MATLAB’s Computer VisionToolbox. The specific functionalities used from the toolbox include, camera calibration, feature detection and matching, point cloud generation, and point cloud shape fitting.
 
