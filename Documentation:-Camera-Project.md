@@ -23,7 +23,7 @@ What we’re going to turn in to demonstrate accomplishment of task (with point 
  
 https://www.mathworks.com/help/vision/ug/structure-from-motion-from-two-views.html
 
-# Running Notes
+# Results
 
 ### Camera Calibration
 The camera calibration process was initially performed for two different cameras. The procedure that was used for calibration is described in the MathWorks documentation for the [Single Camera Calibrator App](https://www.mathworks.com/help/vision/ug/single-camera-calibrator-app.html).
@@ -35,6 +35,7 @@ Selecting and preparing a checkerboard:
 2. Mount the checkerboard to a stiff flat surface. We used cardboard for this.
 3. Measure the size of the checkerboard squares in millimeters. This will be entered into the calibrator app.
 4. Place the checkerboard in a scene with minimal background clutter.
+[ADD IMAGE]
 
 Camera set-up and taking pictures:
 1. Place camera on tripod in desired location.
@@ -48,6 +49,7 @@ Calibration:
 2. Click on add images and upload all the images of the checkerboard that you took. The calibrator will then scan each image and try to detect a checkerboard. If part of the checkerboard is out of the frame, the image is blurry, the checkerboard is away from the camera plane is too large, or the image is a duplicate then the image will be rejected. Rejected images will be presented in the detection results for review.
 3. From here you can see the detected points and the checkerboard origin. Click calibrate to begin the process. Calibration will show you the reprojection error as well as provide the camera’s properties. Barring no extreme reprojection errors  from here the camera parameters can be saved to a MATLAB script for later use. 
 4. The camera parameters and error estimation structures were then saved to external files. Therefore, we only had to run the calibration code once. 
+[ADD IMAGE]
 
 The main issues that were faced with calibration was ensuring that the camera was in focus enough when the image was taken and that the angle relative to the camera plane was not too large. Pictures for calibration were taken three times due to these issues.
  
