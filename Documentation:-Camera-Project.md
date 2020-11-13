@@ -21,6 +21,7 @@ What we’re going to turn in to demonstrate accomplishment of task (with point 
 | 20 | Use the points and transform to make a point cloud. | The code uses the ‘epipolar inliers’ of the matches to find the transformation matrix between the two cameras. It then triangulates the position of the points based on those coordinates. |
 | 20 | Use radius found from the Object ID part of the project to fit a sphere of appropriate size to the point cloud. | pcfitsphere() takes a point cloud and approximates a sphere onto it. It successfully found the actuator; however, since the actuator is actually more of an ellipsoid, the calculated sphere is slightly too large. Real values were mapped to this sphere, ** RESULTS** |
  
+We basically followed the steps in the documentation here: 
 https://www.mathworks.com/help/vision/ug/structure-from-motion-from-two-views.html
 
 # Results
