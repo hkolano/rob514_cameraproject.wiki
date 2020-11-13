@@ -25,7 +25,29 @@ TODO: Natasha, talk about how the camera calibration went
 
 The camera calibration process was initially performed for two different cameras. The procedure that was used for calibration is described in the MathWorks documentation for the [Single Camera Calibrator App](https://www.mathworks.com/help/vision/ug/single-camera-calibrator-app.html).
 
-The camera parameters and error estimation structures were then saved to external files. Therefore, we only had to run the calibration code once. 
+The camera calibration process was initially performed for two different cameras, but only one was used in the end. The procedure that was used for calibration is described in the MathWorks documentation for the Single Camera Calibrator App. The steps are summarized here with a few key points highlighted.
+
+Selecting and preparing a checkerboard:
+1. Find a checkerboard that is asymmetric. It should have an even number of squares on one edge and an odd number of squares on the other. This prevents the calibrator app from incorrectly determining the orientation of the grid and axes.
+2. Mount the checkerboard to a stiff flat surface. We used cardboard for this.
+3. Measure the size of the checkerboard squares in millimeters. This will be entered into the calibrator app.
+4. Place the checkerboard in a scene with minimal background clutter.
+
+Camera set-up and taking pictures:
+1. Place camera on tripod in desired location.
+2. Begin to take pictures while moving the checkerboard around in the frame. During this step it is very important to keep the pattern in focus, but do not use auto focus to do so. Additionally, do not change the zoom settings at all. Zooming in or out will change the focal length and alter the results of the camera calibration.
+3. Take 15-20 pictures. The documentation recommends 10-20 images for calibration; however, it is better to be on the upper end of this range in case any pictures are rejected.
+4. Try to keep the checkerboard pattern about the same distance away from your camera that the object you will be photographing will be. For example our soft actuator was going to be placed about 53 cm away from the lens of the camera so we kept the checkerboard roughly 53 cm away from the camera.
+5. Another important note to take good pictures for calibration is to make sure the checkerboard is placed at an angle of less than 45 degrees away from the camera plane. More than 45 degrees will result in high reprojection errors.
+
+Calibration:
+1. Open Matlab and run the command cameraCalibrator. This starts the camera calibrator app.
+2. Click on add images and upload all the images of the checkerboard that you took. The calibrator will then scan each image and try to detect a checkerboard. If part of the checkerboard is out of the frame, the image is blurry, the checkerboard is away from the camera plane is too large, or the image is a duplicate then the image will be rejected. Rejected images will be presented in the detection results for review.
+3. From here you can see the detected points and the checkerboard origin. Click calibrate to begin the process. Calibration will show you the reprojection error as well as provide the camera’s properties. Barring no extreme reprojection errors  from here the camera parameters can be saved to a Matlab script for later use. 
+4. The camera parameters and error estimation structures were then saved to external files. Therefore, we only had to run the calibration code once. 
+
+The main issues that were faced with calibration was ensuring that the camera was in focus enough when the image was taken and that the angle relative to the camera plane was not too large. Pictures for calibration were taken three times due to these issues.
+ 
 
 ### Take 2 pictures at known locations
 
