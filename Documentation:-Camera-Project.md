@@ -77,9 +77,15 @@ We went with a checkerboard pattern on the actuator. With this setup, we got muc
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/reconstructCamera/trackedFeatures.jpg" width = "720">
 
+## Use MSAC to find the translation matrix between the two points
+
 Matlab then has a way of finding the "epipolar inliers". This is the set of translations it will use to calculate the translation matrix between the two cameras. Here is the same image, with only the epipolar inliers displayed. 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/reconstructCamera/epipolarInliers.jpg" width = "720">
+
+The Matlab code then calculates the translation matrices, and uses the camera positions to triangulate a point cloud. The figure below shows the point cloud as well as the calculated positions of the two cameras. 
+
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Progression/reconstructCamera/pointCloudnoGlobe.jpg" width = "720">
 
 # Hardware and Software:
 Hardware used:
