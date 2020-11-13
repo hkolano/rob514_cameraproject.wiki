@@ -12,14 +12,14 @@ The software used for this project was the MATLAB Computer Vision Toolbox.
 See below for an initial breakdown of the overall project.
 
 What we’re going to turn in to demonstrate accomplishment of task (with point values):
-|Points | Functionality |
-| --- | --- |
-| 15 | Camera Calibration |
-| 5 | Take 2 pictures at known locations |
-| 20 | Identify recognizable features in both images (using corner detection, feature detection, or similar tool) |
-| 20 | Use Matlab’s version of RANSAC, MSAC, to find the transformation between the two sets of points. |
-| 20 | Use the points and transform to make a point cloud. |
-| 20 | Use radius found from the Object ID part of the project to fit a sphere of appropriate size to the point cloud. |
+|Points | Functionality | Accomplished Tasks |
+| --- | --- | --- |
+| 15 | Camera Calibration | Both the Nikon and Canon cameras were calibrated with a set of checkerboard images. | 
+| 5 | Take 2 pictures at known locations | Pictures were taken twice; once with the Nikon and Canon cameras at 90 degrees to each other at known positions; and once with only the Nikon camera, about 10 degrees apart. |
+| 20 | Identify recognizable features in both images (using corner detection, feature detection, or similar tool) | Used detectFASTfeatures() from the Matlab computer vision toolbox to detect notable features. Based on results, added a checkerboard pattern to the actuator to give it features to detect. |
+| 20 | Use Matlab’s version of RANSAC, MSAC, to find the transformation between the two sets of points. | The Matlab code uses a point tracker to match the feature points between the two images.  Then the estimateFundamentalMatrix function uses MSAC |
+| 20 | Use the points and transform to make a point cloud. | The code uses the ‘epipolar inliers’ of the matches to find the transformation matrix between the two cameras. It then triangulates the position of the points based on those coordinates. |
+| 20 | Use radius found from the Object ID part of the project to fit a sphere of appropriate size to the point cloud. | pcfitsphere() takes a point cloud and approximates a sphere onto it. It successfully found the actuator; however, since the actuator is actually more of an ellipsoid, the calculated sphere is slightly too large. Real values were mapped to this sphere, ** RESULTS** |
  
 https://www.mathworks.com/help/vision/ug/structure-from-motion-from-two-views.html
 
