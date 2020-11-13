@@ -22,6 +22,7 @@ https://www.mathworks.com/help/vision/ug/structure-from-motion-from-two-views.ht
 ### Camera Calibration
 
 TODO: Natasha, talk about how the camera calibration went
+The camera calibration process was initially performed for two different cameras. The procedure that was used for calibration is described in the MathWorks documentation for the [Single Camera Calibrator App](https://www.mathworks.com/help/vision/ug/single-camera-calibrator-app.html).
 
 The camera parameters and error estimation structures were then saved to external files. Therefore, we only had to run the calibration code once. 
 
