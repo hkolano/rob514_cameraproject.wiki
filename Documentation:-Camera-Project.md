@@ -123,6 +123,9 @@ We used the radius information from the previous assignment to approximate the s
 That marked the end of the outlined goals. However, the sphere felt inaccurate to the actual shape of the actuator, so we attempted to find a better fitting mechanism. 
 
 # Attempts to fit an Ellipsoid
+We decided that fitting an ellipsoid to the point cloud would likely provide a more realistic result when compared to the actual actuator. Unfortunately MATLAB doesn’t have a builtin function that handles fitting ellipsoids to point clouds, however, we explore several other options to fit an ellipsoid or ellipsoid-like mesh to the data. One method we looked at was a function called fit_ellipsoid that took 3D point data and fit the smallest ellipsoid that would fully enclose all of the points using the least square fit. Another method we looked at was the convhull() function to try and directly fit a convex hull to the point cloud. Ultimately we were unable to fit an ellipsoid that matched the actual geometry of the physical actuator. 
+
+One of the primary issues that we had when trying to fit an ellipsoid to the point cloud (beyond the lack of points representing the overall geometry) was the large amount of noise present in the point cloud. To try and counter this problem, we created inliers from the sphere that we fit to the data. This reduced noise in the point cloud fairly significantly, however there was still some noise from points that were close enough to the surface of the sphere to be considered inliers. In addition to taking inlier points near to the sphere, we calculated the nearest neighbors, but the gaps in the data were too large to make this an effective way to filter noise. This noise, in conjunction with an incomplete point cloud for the actuator, resulted in both the fit_ellipse and convhull() methods being unable to produce realistic results.
 
 The remaining points after using inliers from pcfitsphere() to reduce the amount of noise: 
 
