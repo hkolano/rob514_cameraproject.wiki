@@ -59,7 +59,6 @@ The pictures of the actuators were taken with one camera directly in front of th
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Pictures/FrontCam-Nikon/Left1.JPG" width="720"> 
 
-<p style="text-align: center;">Centered text</p>
 Front camera
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Pictures/FrontCam-Nikon/Right1.JPG" width="720"> 
