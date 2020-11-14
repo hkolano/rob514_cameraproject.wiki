@@ -36,7 +36,6 @@ Selecting and preparing a checkerboard:
 2. Mount the checkerboard to a stiff flat surface. We used cardboard for this.
 3. Measure the size of the checkerboard squares in millimeters. This will be entered into the calibrator app.
 4. Place the checkerboard in a scene with minimal background clutter.
-[ADD IMAGE]
 
 Camera set-up and taking pictures:
 1. Place camera on tripod in desired location.
@@ -59,8 +58,11 @@ The main issues that were faced with calibration was ensuring that the camera wa
 The pictures of the actuators were taken with one camera directly in front of the scene and the other camera was moved 13 cm to the right. The second camera was also rotated counterclockwise about 15 degrees. Both cameras were roughly 53 cm from the midplane of the actuator. The raw images from both cameras can be seen below. 
 
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Pictures/FrontCam-Nikon/Left1.JPG" width="720"> 
+
 Front camera
+
 <img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Pictures/FrontCam-Nikon/Right1.JPG" width="720"> 
+
 Camera shifted 13 cm and rotated 15 degrees
 
 It is important to note that this was not the initial camera set up that was tested. As mentioned in the camera calibration section, the cameras were originally set up to be taking pictures in orthogonal planes. To address why the camera set up was changed, please see the “Identifying recognizable features in both images section.
