@@ -124,7 +124,7 @@ That marked the end of the outlined goals. However, the sphere felt inaccurate t
 
 # Attempts to fit an Ellipsoid
 
-# Hardware and Software:
+# Hardware and Software
 Hardware used:
 * Cardboard box
 * Black paint
