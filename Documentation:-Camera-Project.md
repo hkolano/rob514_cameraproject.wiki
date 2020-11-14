@@ -1,7 +1,7 @@
 # Team Information
 Group members: Hannah Kolano, Aiden Shaevitz, and Natasha Troxler
 
-Project title: Camera
+Project title: 3D Reconstruction of Soft Actuator with Two Images
 
 Team name (on Canvas): Soft sphere
 
