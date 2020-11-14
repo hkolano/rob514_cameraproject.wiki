@@ -125,7 +125,7 @@ That marked the end of the outlined goals. However, the sphere felt inaccurate t
 # Attempts to fit an Ellipsoid
 
 ### What we would (ideally) do to make it better
-We recognize that the point cloud that was constructed by the two images taken was on a partial point cloud that represented about a quarter of the actual actuator. For better results a more complete point cloud should be created. The most straightforward	way to obtain a comprehensive point cloud of the actuator is to place it on a turntable and take a large sampling of images as it spins. All the images could then be processed and a full point cloud would be created. Having access to this would have made the transition from the point cloud to a reconstructed 3D representation much easier.
+We recognize that the point cloud that was constructed by the two images taken was only a partial point cloud that represented about a quarter of the actual actuator. For better results, a more complete point cloud should be created. The most straightforward way to do this is to place the actuator on a turntable and take a large sampling of images as it spins. All the images could then be processed and a full point cloud would be created. Having access to this would have made the transition from the point cloud to a reconstructed 3D representation much easier.
 
 Additionally, the images we took had a glare spot on them that hindered the ability to pull all the points from the surface of the actuator. Implementing a more diffused light source would reduce this glare and increase the overall quality of the images. In the end, image quality is vital to the success of the algorithms. Too few images, glare, and camera placement can make or break a 3D reconstruction process.
 
