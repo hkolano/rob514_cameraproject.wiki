@@ -124,6 +124,14 @@ That marked the end of the outlined goals. However, the sphere felt inaccurate t
 
 # Attempts to fit an Ellipsoid
 
+The remaining points after using inliers from pcfitsphere() to reduce the amount of noise: 
+
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Figures/actuatorpointcloudFromSphereInliers.png" width="720">
+
+The fit_ellipse function applied to the isolated actuator point cloud:
+
+<img src="https://github.com/hkolano/rob514_cameraproject/blob/master/Figures/ellipsefit2.png" width = "720">
+
 ### What we would (ideally) do to make it better
 We recognize that the point cloud that was constructed by the two images taken was only a partial point cloud that represented about a quarter of the actual actuator. For better results, a more complete point cloud should be created. The most straightforward way to do this is to place the actuator on a turntable and take a large sampling of images as it spins. All the images could then be processed and a full point cloud would be created. Having access to this would have made the transition from the point cloud to a reconstructed 3D representation much easier.
 
